@@ -12,6 +12,10 @@ export async function database():Promise<Db>{
  await client.connect();
  return client.db(process.env.MONGODB_DB||'leopard_nest_erp');
 }
+export async function runInTransaction<T>(work:(db:Db,session:ClientSession)=>Promise<T>):Promise<T>{
+ const db=await database(),session=client!.startSession();
+ try{let result:T;await session.withTransaction(async()=>{result=await work(db,session)});return result!}finally{await session.endSession()}
+}
 const demoPath=path.join(process.cwd(),'.demo-data','state.json');
 let demoQueue:Promise<unknown>=Promise.resolve();
 async function readDemo():Promise<State>{try{return JSON.parse(await fs.readFile(demoPath,'utf8'))}catch(e){if((e as NodeJS.ErrnoException).code!=='ENOENT')throw e;return seedDemo()}}

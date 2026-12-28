@@ -23,6 +23,7 @@ Open http://localhost:3000. The demonstration uses fictional records, is enabled
    node --env-file=.env.local --import tsx scripts/create-admin.ts
    ```
    The script reads ADMIN_EMAIL/ADMIN_PASSWORD from the shell. The password is bcrypt-hashed in MongoDB; no default account is created.
+   For a deployed setup, add `ADMIN_SETUP_KEY` (a random secret of at least 32 characters) to the Vercel project's encrypted environment variables and redeploy. On `/login`, choose **Create account** and then **Administrator setup**; enter the key to create the initial Admin account. This option is available only when no Admin exists. Remove `ADMIN_SETUP_KEY` from Vercel and redeploy immediately after the account is created. Regular signup continues to create read-only Auditor accounts.
 4. Run npm run dev, sign in and begin with verified opening balances. In deployed production: npm run build then npm start, or import the repository into Vercel and configure environment variables. HTTPS is required for secure production cookies.
 5. Do not use the live application until the financial workflow, security, Atlas transactions/concurrency, and migrated balances have been independently tested and approved.
 

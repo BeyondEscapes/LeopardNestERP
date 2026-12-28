@@ -1,4 +1,4 @@
-import {cookies} from 'next/headers';import {randomBytes,createHash} from 'node:crypto';import {database,isDemo} from './store';import {Actor,Role} from './domain';import bcrypt from 'bcryptjs';
+import {cookies} from 'next/headers';import {randomBytes,createHash,timingSafeEqual} from 'node:crypto';import {database,isDemo,runInTransaction} from './store';import {Actor,Role} from './domain';import bcrypt from 'bcryptjs';
 const hash=(v:string)=>createHash('sha256').update(v).digest('hex');
 const cookieName='ln_session';
 export async function actor():Promise<Actor|null>{
@@ -21,16 +21,48 @@ export async function login(email:string,password:string){
 }
 export async function signup(name:string,email:string,password:string){
  if(isDemo())throw new Error('Account registration is available after connecting the live user database.');
- const db=await database(), users=db.collection('users');
- const e=email.trim().toLowerCase(), displayName=name.trim();
- if(displayName.length<2||displayName.length>100)throw new Error('Enter a name between 2 and 100 characters.');
- if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)||e.length>254)throw new Error('Enter a valid email address.');
- if(password.length<12||password.length>128)throw new Error('Password must be between 12 and 128 characters.');
+ const {e,displayName}=validateSignup(name,email,password),db=await database(),users=db.collection('users');
  await users.createIndex({email:1},{unique:true});
  try{
   await users.insertOne({id:randomBytes(16).toString('hex'),email:e,name:displayName,role:'Auditor',active:true,passwordHash:await bcrypt.hash(password,12),createdAt:new Date()});
  }catch(error){
   if((error as {code?:number}).code===11000)throw new Error('An account with this email already exists.');
+  throw error;
+ }
+}
+function validateSignup(name:string,email:string,password:string){
+ const e=email.trim().toLowerCase(),displayName=name.trim();
+ if(displayName.length<2||displayName.length>100)throw new Error('Enter a name between 2 and 100 characters.');
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)||e.length>254)throw new Error('Enter a valid email address.');
+ if(password.length<12||password.length>128)throw new Error('Password must be between 12 and 128 characters.');
+ return {e,displayName};
+}
+export async function adminSignupAvailable(){
+ const setupKey=process.env.ADMIN_SETUP_KEY;
+ if(isDemo()||!setupKey||setupKey.length<32)return false;
+ const db=await database();
+ return !await db.collection('users').findOne({role:'Admin'})&&!await db.collection<{_id:string;createdAt:Date}>('adminSetup').findOne({_id:'initial-admin'});
+}
+export async function signupAdmin(name:string,email:string,password:string,setupKey:string){
+ if(isDemo())throw new Error('Administrator setup is available after connecting the live user database.');
+ const expected=process.env.ADMIN_SETUP_KEY;
+ if(!expected||expected.length<32)throw new Error('Administrator setup is not enabled. Configure ADMIN_SETUP_KEY in the deployment environment.');
+ const actualBytes=Buffer.from(setupKey),expectedBytes=Buffer.from(expected);
+ if(actualBytes.length!==expectedBytes.length||!timingSafeEqual(actualBytes,expectedBytes))throw new Error('Invalid administrator setup key.');
+ const {e,displayName}=validateSignup(name,email,password),db=await database(),users=db.collection('users');
+ await users.createIndex({email:1},{unique:true});
+ try{
+  await runInTransaction(async(db,session)=>{
+   const users=db.collection('users');
+   if(await users.findOne({role:'Admin'},{session}))throw new Error('An administrator account already exists.');
+   await db.collection<{_id:string;createdAt:Date}>('adminSetup').insertOne({_id:'initial-admin',createdAt:new Date()},{session});
+   await users.insertOne({id:randomBytes(16).toString('hex'),email:e,name:displayName,role:'Admin',active:true,passwordHash:await bcrypt.hash(password,12),createdAt:new Date()},{session});
+  });
+ }catch(error){
+  if((error as {code?:number}).code===11000){
+   if(await db.collection('users').findOne({role:'Admin'})||await db.collection<{_id:string;createdAt:Date}>('adminSetup').findOne({_id:'initial-admin'}))throw new Error('Administrator setup has already been completed.');
+   throw new Error('An account with this email already exists.');
+  }
   throw error;
  }
 }

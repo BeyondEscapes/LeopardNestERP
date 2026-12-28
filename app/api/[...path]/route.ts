@@ -1,4 +1,4 @@
-import {NextRequest,NextResponse} from 'next/server';import {randomUUID} from 'node:crypto';import {actor,login,logout,signup} from '@/lib/auth';import {isDemo,mutate,readState} from '@/lib/store';import {can,checkPost,balances,movementInput,recordInput,modules,moduleConfig,validateRecord,State,Module,Movement,Actor,RecordData,today} from '@/lib/domain';import {stageWorkbook} from '@/lib/imports';
+import {NextRequest,NextResponse} from 'next/server';import {randomUUID} from 'node:crypto';import {actor,adminSignupAvailable,login,logout,signup,signupAdmin} from '@/lib/auth';import {isDemo,mutate,readState} from '@/lib/store';import {can,checkPost,balances,movementInput,recordInput,modules,moduleConfig,validateRecord,State,Module,Movement,Actor,RecordData,today} from '@/lib/domain';import {stageWorkbook} from '@/lib/imports';
 export const runtime='nodejs';
 const json=(x:unknown,status=200)=>NextResponse.json(x,{status,headers:{'Cache-Control':'no-store'}});
 const err=(e:unknown)=>json({error:e instanceof Error?e.message:'Request failed'},400);
@@ -9,7 +9,7 @@ function log(s:State,a:Actor,action:string,entity:string,recordId:string,before?
 function sameOrigin(req:NextRequest){const origin=req.headers.get('origin');if(origin){const host=req.headers.get('host');if(new URL(origin).host!==host)throw new Error('Cross-origin request denied.');}}
 type Ctx={params:Promise<{path:string[]}>};
 export async function GET(req:NextRequest,ctx:Ctx){
- try{const [key,recordId]= (await ctx.params).path;const a=await actor();if(!a)return json({error:'Sign in required'},401);
+ try{const [key,recordId]= (await ctx.params).path;if(key==='admin-signup')return json({available:await adminSignupAvailable()});const a=await actor();if(!a)return json({error:'Sign in required'},401);
  if(key==='session')return json({actor:a,demo:isDemo()});
  const s=await readState();
  if(key==='state'){
@@ -22,6 +22,7 @@ export async function GET(req:NextRequest,ctx:Ctx){
 async function handler(req:NextRequest,ctx:Ctx){
  try{sameOrigin(req);const [key,rid,action]= (await ctx.params).path;
  if(key==='login'&&req.method==='POST'){if(isDemo())return json({ok:true});const data=await req.json();assert(typeof data.email==='string'&&typeof data.password==='string'&&data.email.length<250&&data.password.length<250,'Invalid credentials');await login(data.email,data.password);return json({ok:true})}
+ if(key==='admin-signup'&&req.method==='POST'){const data=await req.json();assert(typeof data.name==='string'&&typeof data.email==='string'&&typeof data.password==='string'&&typeof data.setupKey==='string'&&data.setupKey.length<=256,'Enter your name, email, password, and administrator setup key.');await signupAdmin(data.name,data.email,data.password,data.setupKey);return json({ok:true,message:'Administrator account created. You can sign in now.'},201)}
  if(key==='signup'&&req.method==='POST'){const data=await req.json();assert(typeof data.name==='string'&&typeof data.email==='string'&&typeof data.password==='string','Enter your name, email, and password.');await signup(data.name,data.email,data.password);return json({ok:true,message:'Account created with read-only access. You can sign in now.'},201)}
  if(key==='logout'&&req.method==='POST'){await logout();return json({ok:true})}
  const a=await actor();if(!a)return json({error:'Sign in required'},401);
