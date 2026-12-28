@@ -1,0 +1,3 @@
+import type {Metadata} from 'next';import Script from 'next/script';import './globals.css';
+export const metadata:Metadata={title:'Leopard Nest | Operations Hub',description:'Hotel procurement, operations and cash management.'};
+export default function RootLayout({children}:{children:React.ReactNode}){return <html lang="en" suppressHydrationWarning><body><Script id="ln-theme-init" strategy="beforeInteractive">{"try{const t=localStorage.getItem('ln-theme');document.documentElement.dataset.theme=t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches)||t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}catch{}"}</Script>{children}</body></html>}

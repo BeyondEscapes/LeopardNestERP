@@ -1,0 +1,25 @@
+const {chromium}=require('@playwright/test');
+const assert=require('node:assert/strict');
+(async()=>{
+ const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined,headless:true,args:['--no-sandbox','--disable-dev-shm-usage']});
+ const page=await browser.newPage({viewport:{width:1440,height:1000}});let failures=[];page.on('pageerror',e=>failures.push(e.message));await page.goto('http://127.0.0.1:3000/');
+ await page.getByText('Total cash available',{exact:true}).waitFor({timeout:30000});
+ await page.screenshot({path:'../dashboard-light.png',fullPage:true});
+ await page.getByRole('button',{name:'Toggle theme'}).click();
+ await page.screenshot({path:'../dashboard-dark.png',fullPage:true});
+ await page.getByRole('button',{name:'Toggle theme'}).click();
+ await page.getByRole('button',{name:'New transaction'}).click();
+ await page.getByLabel('Description').fill('Smoke test expense');
+ await page.getByLabel('Amount (LKR)').fill('125.50');
+ await page.getByRole('button',{name:'Save draft'}).click();await page.getByText('Draft transaction created').waitFor();
+ await page.getByRole('button',{name:'Transactions',exact:true}).click();
+ await page.getByPlaceholder('Search records...').fill('Smoke test expense');
+ await page.getByText('Smoke test expense',{exact:true}).waitFor();page.once('dialog',d=>d.accept());await page.getByRole('button',{name:'Post',exact:true}).click();
+ await page.getByText('Transaction posted',{exact:true}).waitFor();
+ page.once('dialog',d=>d.accept());await page.getByRole('button',{name:'Reverse',exact:true}).click();await page.getByText('Transaction reversed',{exact:true}).waitFor();
+ await page.getByRole('button',{name:'Suppliers',exact:true}).click();await page.getByRole('button',{name:'New supplier'}).click();await page.getByLabel('Name / description').fill('Smoke Test Supplier');await page.getByRole('button',{name:'Save record'}).click();await page.getByText('Record created').waitFor();
+ await page.getByPlaceholder('Search records...').fill('Smoke Test Supplier');await page.getByText('Smoke Test Supplier',{exact:true}).waitFor();page.once('dialog',d=>d.accept());await page.getByRole('button',{name:'Delete',exact:true}).click();await page.getByText('Record deleted').waitFor();
+ await page.getByRole('button',{name:'Excel import',exact:true}).click();await page.getByRole('button',{name:'Upload workbook'}).click();await page.locator('input[type=file]').setInputFiles('../workbooks/Approved Beverage Purchase Order  10.04.2026_114930.xlsx');await page.getByRole('button',{name:'Stage workbook'}).click();await page.getByText(/rows staged for review/).waitFor();await page.getByRole('button',{name:'Review',exact:true}).click();await page.getByText('Source row review',{exact:false}).waitFor();await page.screenshot({path:'../import-review.png',fullPage:true});
+ await page.setViewportSize({width:390,height:844});await page.getByRole('button',{name:'Menu',exact:true}).click();await page.getByRole('button',{name:'Overview',exact:true}).click();await page.screenshot({path:'../dashboard-mobile.png',fullPage:true});
+ assert.deepEqual(failures,[]);await browser.close();console.log('UI smoke passed: theme, finance draft/post/reverse, supplier create/delete, workbook stage/review, mobile navigation.');
+})().catch(e=>{console.error(e);process.exit(1)});

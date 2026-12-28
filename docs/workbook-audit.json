@@ -1,0 +1,422 @@
+{
+  "files": [
+    {
+      "name": "Approved Beverage Purchase Order  10.04.2026_114930.xlsx",
+      "sha256": "6edee9e48040e7afad74a53b066af1fd3a8e41648fec915b43950d6099d90c44",
+      "sheets": [
+        {
+          "name": "09.06.2015",
+          "kind": "purchase order",
+          "nonemptyRows": 13,
+          "candidateRows": 3,
+          "dateMonthConflicts": 0,
+          "textDateCells": 0,
+          "mixedQuantityCells": 3,
+          "missingOrderTotals": 0,
+          "formulaCells": 4
+        },
+        {
+          "name": "Fuel Purchase Order",
+          "kind": "legacy template",
+          "nonemptyRows": 5,
+          "candidateRows": 0,
+          "dateMonthConflicts": 0,
+          "textDateCells": 0,
+          "mixedQuantityCells": 0,
+          "missingOrderTotals": 0,
+          "formulaCells": 0
+        }
+      ]
+    },
+    {
+      "name": "Approved Diesal Purchase Order 16.04.2026_070304 (1).xlsx",
+      "sha256": "129be5c42e20e31f6ec2b872e9a8445954b4ffb78a010d308c6a9a4f657111bd",
+      "sheets": [
+        {
+          "name": "09.06.2015",
+          "kind": "purchase order",
+          "nonemptyRows": 11,
+          "candidateRows": 3,
+          "dateMonthConflicts": 0,
+          "textDateCells": 0,
+          "mixedQuantityCells": 3,
+          "missingOrderTotals": 0,
+          "formulaCells": 4
+        },
+        {
+          "name": "Fuel Purchase Order",
+          "kind": "legacy template",
+          "nonemptyRows": 5,
+          "candidateRows": 0,
+          "dateMonthConflicts": 0,
+          "textDateCells": 0,
+          "mixedQuantityCells": 0,
+          "missingOrderTotals": 0,
+          "formulaCells": 0
+        }
+      ]
+    },
+    {
+      "name": "Approved Maintain Purchase oder  2026.03.27 (1).xlsx",
+      "sha256": "1aac63a694b611a8153080105dc903ae66642403bbf4f373f2f941bf782ef043",
+      "sheets": [
+        {
+          "name": "09.06.2015",
+          "kind": "purchase order",
+          "nonemptyRows": 6,
+          "candidateRows": 2,
+          "dateMonthConflicts": 0,
+          "textDateCells": 0,
+          "mixedQuantityCells": 0,
+          "missingOrderTotals": 1,
+          "formulaCells": 1
+        },
+        {
+          "name": "Fuel Purchase Order",
+          "kind": "legacy template",
+          "nonemptyRows": 5,
+          "candidateRows": 0,
+          "dateMonthConflicts": 0,
+          "textDateCells": 0,
+          "mixedQuantityCells": 0,
+          "missingOrderTotals": 0,
+          "formulaCells": 0
+        }
+      ]
+    },
+    {
+      "name": "Approved Purchase Order 24.04.2026 - 30.04.2026 Breakfast_084942 (1).xlsx",
+      "sha256": "324c3988d2403f01120a8179a7812792dfe2c1e13645d0613c3aa071a0f5ca4e",
+      "sheets": [
+        {
+          "name": "09.06.2015",
+          "kind": "purchase order",
+          "nonemptyRows": 68,
+          "candidateRows": 57,
+          "dateMonthConflicts": 0,
+          "textDateCells": 0,
+          "mixedQuantityCells": 57,
+          "missingOrderTotals": 0,
+          "formulaCells": 40
+        },
+        {
+          "name": "Fuel Purchase Order",
+          "kind": "legacy template",
+          "nonemptyRows": 5,
+          "candidateRows": 0,
+          "dateMonthConflicts": 0,
+          "textDateCells": 0,
+          "mixedQuantityCells": 0,
+          "missingOrderTotals": 0,
+          "formulaCells": 0
+        }
+      ]
+    },
+    {
+      "name": "Diesel Purchase Account (1).xlsx",
+      "sha256": "9e72f404fe97608de7c7b9231978a574660e2e36cf4910cd844ee4b9530093e0",
+      "sheets": [
+        {
+          "name": "NOWEMBER",
+          "kind": "department account",
+          "nonemptyRows": 38,
+          "candidateRows": 11,
+          "dateMonthConflicts": 6,
+          "textDateCells": 16,
+          "mixedQuantityCells": 10,
+          "missingOrderTotals": 0,
+          "formulaCells": 0
+        },
+        {
+          "name": "DECEMBER",
+          "kind": "department account",
+          "nonemptyRows": 50,
+          "candidateRows": 15,
+          "dateMonthConflicts": 6,
+          "textDateCells": 38,
+          "mixedQuantityCells": 15,
+          "missingOrderTotals": 0,
+          "formulaCells": 0
+        },
+        {
+          "name": "JANUARY",
+          "kind": "department account",
+          "nonemptyRows": 50,
+          "candidateRows": 15,
+          "dateMonthConflicts": 6,
+          "textDateCells": 36,
+          "mixedQuantityCells": 15,
+          "missingOrderTotals": 0,
+          "formulaCells": 1
+        },
+        {
+          "name": "FEBRUARY",
+          "kind": "department account",
+          "nonemptyRows": 51,
+          "candidateRows": 15,
+          "dateMonthConflicts": 4,
+          "textDateCells": 38,
+          "mixedQuantityCells": 7,
+          "missingOrderTotals": 0,
+          "formulaCells": 1
+        },
+        {
+          "name": "MARCH",
+          "kind": "department account",
+          "nonemptyRows": 8,
+          "candidateRows": 2,
+          "dateMonthConflicts": 2,
+          "textDateCells": 0,
+          "mixedQuantityCells": 1,
+          "missingOrderTotals": 0,
+          "formulaCells": 1
+        }
+      ]
+    },
+    {
+      "name": "Guest meals Purchase Account (11).xlsx",
+      "sha256": "485ccab366b33278a36c2ad34b36c20e30c6ecaf160e990949d3b3ce8c98c70b",
+      "sheets": [
+        {
+          "name": "NOWEMBER",
+          "kind": "department account",
+          "nonemptyRows": 621,
+          "candidateRows": 510,
+          "dateMonthConflicts": 8,
+          "textDateCells": 100,
+          "mixedQuantityCells": 258,
+          "missingOrderTotals": 0,
+          "formulaCells": 42
+        },
+        {
+          "name": "DECEMBER",
+          "kind": "department account",
+          "nonemptyRows": 771,
+          "candidateRows": 649,
+          "dateMonthConflicts": 20,
+          "textDateCells": 148,
+          "mixedQuantityCells": 307,
+          "missingOrderTotals": 0,
+          "formulaCells": 57
+        },
+        {
+          "name": "JANUARY",
+          "kind": "department account",
+          "nonemptyRows": 649,
+          "candidateRows": 538,
+          "dateMonthConflicts": 18,
+          "textDateCells": 138,
+          "mixedQuantityCells": 248,
+          "missingOrderTotals": 0,
+          "formulaCells": 53
+        },
+        {
+          "name": "FEBRUARY",
+          "kind": "department account",
+          "nonemptyRows": 642,
+          "candidateRows": 556,
+          "dateMonthConflicts": 14,
+          "textDateCells": 106,
+          "mixedQuantityCells": 256,
+          "missingOrderTotals": 0,
+          "formulaCells": 39
+        },
+        {
+          "name": "MARCH",
+          "kind": "department account",
+          "nonemptyRows": 116,
+          "candidateRows": 90,
+          "dateMonthConflicts": 10,
+          "textDateCells": 20,
+          "mixedQuantityCells": 43,
+          "missingOrderTotals": 0,
+          "formulaCells": 11
+        }
+      ]
+    },
+    {
+      "name": "Hardware and maintain item purchase account (7).xlsx",
+      "sha256": "7e27d82de548f510d1f78d82ba4a23acc4115b3fb962a54875443129c1c2622c",
+      "sheets": [
+        {
+          "name": "NOVEMBER",
+          "kind": "department account",
+          "nonemptyRows": 167,
+          "candidateRows": 99,
+          "dateMonthConflicts": 14,
+          "textDateCells": 79,
+          "mixedQuantityCells": 20,
+          "missingOrderTotals": 0,
+          "formulaCells": 21
+        },
+        {
+          "name": "DECEMBER",
+          "kind": "department account",
+          "nonemptyRows": 186,
+          "candidateRows": 103,
+          "dateMonthConflicts": 16,
+          "textDateCells": 98,
+          "mixedQuantityCells": 31,
+          "missingOrderTotals": 0,
+          "formulaCells": 31
+        },
+        {
+          "name": "JANUARY",
+          "kind": "department account",
+          "nonemptyRows": 179,
+          "candidateRows": 98,
+          "dateMonthConflicts": 16,
+          "textDateCells": 98,
+          "mixedQuantityCells": 28,
+          "missingOrderTotals": 0,
+          "formulaCells": 31
+        },
+        {
+          "name": "FEBRUARY",
+          "kind": "department account",
+          "nonemptyRows": 179,
+          "candidateRows": 88,
+          "dateMonthConflicts": 20,
+          "textDateCells": 106,
+          "mixedQuantityCells": 32,
+          "missingOrderTotals": 0,
+          "formulaCells": 32
+        },
+        {
+          "name": "MARCH",
+          "kind": "department account",
+          "nonemptyRows": 24,
+          "candidateRows": 10,
+          "dateMonthConflicts": 4,
+          "textDateCells": 8,
+          "mixedQuantityCells": 4,
+          "missingOrderTotals": 0,
+          "formulaCells": 5
+        }
+      ]
+    },
+    {
+      "name": "Master account (13).xlsx",
+      "sha256": "415fdb530857bf3aa219ae0e772d0b1a36712352945693051bf04dbb26111ded",
+      "sheets": [
+        {
+          "name": "DECEMBER",
+          "kind": "master account",
+          "nonemptyRows": 166,
+          "candidateRows": 86,
+          "dateMonthConflicts": 4,
+          "textDateCells": 122,
+          "mixedQuantityCells": 0,
+          "missingOrderTotals": 0,
+          "formulaCells": 52
+        },
+        {
+          "name": "JANUARY",
+          "kind": "master account",
+          "nonemptyRows": 215,
+          "candidateRows": 109,
+          "dateMonthConflicts": 20,
+          "textDateCells": 154,
+          "mixedQuantityCells": 0,
+          "missingOrderTotals": 0,
+          "formulaCells": 75
+        },
+        {
+          "name": "FEBRUARY",
+          "kind": "master account",
+          "nonemptyRows": 211,
+          "candidateRows": 114,
+          "dateMonthConflicts": 22,
+          "textDateCells": 134,
+          "mixedQuantityCells": 0,
+          "missingOrderTotals": 0,
+          "formulaCells": 66
+        },
+        {
+          "name": "MARCH",
+          "kind": "master account",
+          "nonemptyRows": 44,
+          "candidateRows": 19,
+          "dateMonthConflicts": 10,
+          "textDateCells": 20,
+          "mixedQuantityCells": 0,
+          "missingOrderTotals": 0,
+          "formulaCells": 13
+        }
+      ]
+    },
+    {
+      "name": "Staff Meal Purchase Account (4).xlsx",
+      "sha256": "827c2fe31d50115b9f3763070bfc0aea28c99a021174f5d1d4abb29dfa6d27ad",
+      "sheets": [
+        {
+          "name": "NOVEMBER",
+          "kind": "department account",
+          "nonemptyRows": 150,
+          "candidateRows": 119,
+          "dateMonthConflicts": 8,
+          "textDateCells": 20,
+          "mixedQuantityCells": 81,
+          "missingOrderTotals": 0,
+          "formulaCells": 12
+        },
+        {
+          "name": "DECEMBER",
+          "kind": "department account",
+          "nonemptyRows": 150,
+          "candidateRows": 115,
+          "dateMonthConflicts": 8,
+          "textDateCells": 32,
+          "mixedQuantityCells": 78,
+          "missingOrderTotals": 0,
+          "formulaCells": 13
+        },
+        {
+          "name": "JANUARY",
+          "kind": "department account",
+          "nonemptyRows": 98,
+          "candidateRows": 70,
+          "dateMonthConflicts": 2,
+          "textDateCells": 28,
+          "mixedQuantityCells": 47,
+          "missingOrderTotals": 0,
+          "formulaCells": 11
+        },
+        {
+          "name": "FEBRUARY",
+          "kind": "department account",
+          "nonemptyRows": 140,
+          "candidateRows": 105,
+          "dateMonthConflicts": 6,
+          "textDateCells": 36,
+          "mixedQuantityCells": 61,
+          "missingOrderTotals": 0,
+          "formulaCells": 14
+        },
+        {
+          "name": "MARCH",
+          "kind": "department account",
+          "nonemptyRows": 26,
+          "candidateRows": 15,
+          "dateMonthConflicts": 4,
+          "textDateCells": 4,
+          "mixedQuantityCells": 9,
+          "missingOrderTotals": 0,
+          "formulaCells": 3
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "workbooks": 9,
+    "worksheets": 32,
+    "legacyTemplates": 4,
+    "nonemptyRows": 5049,
+    "candidateRows": 3616,
+    "dateMonthConflicts": 248,
+    "textDateCells": 1579,
+    "mixedQuantityCells": 1614,
+    "missingOrderTotals": 1,
+    "formulaCells": 633
+  }
+}
