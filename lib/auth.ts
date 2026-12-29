@@ -1,6 +1,9 @@
 import {cookies} from 'next/headers';import {randomBytes,createHash,timingSafeEqual} from 'node:crypto';import {database,isDemo,runInTransaction} from './store';import {Actor,Role} from './domain';import bcrypt from 'bcryptjs';
 const hash=(v:string)=>createHash('sha256').update(v).digest('hex');
 const cookieName='ln_session';
+export class LoginError extends Error{
+ constructor(message:string,readonly status:number){super(message)}
+}
 export async function actor():Promise<Actor|null>{
  if(isDemo())return {id:'demo',name:'Demo Manager',role:'Admin'};
  const token=(await cookies()).get(cookieName)?.value;if(!token)return null;
@@ -11,9 +14,9 @@ export async function actor():Promise<Actor|null>{
 export async function login(email:string,password:string){
  const db=await database();const e=email.trim().toLowerCase(), now=new Date(), cutoff=new Date(Date.now()-15*60_000);
  const attempts=db.collection('loginAttempts');const n=await attempts.countDocuments({email:e,at:{$gt:cutoff}});
- if(n>=8)throw new Error('Too many attempts. Try again in 15 minutes.');
+ if(n>=8)throw new LoginError('Too many attempts. Try again in 15 minutes.',429);
  await attempts.insertOne({email:e,at:now});const user=await db.collection('users').findOne({email:e,active:true});
- if(!user||!await bcrypt.compare(password,user.passwordHash))throw new Error('Invalid email or password.');
+ if(!user||!await bcrypt.compare(password,user.passwordHash))throw new LoginError('Invalid email or password.',401);
  const token=randomBytes(32).toString('hex'),expiresAt=new Date(Date.now()+8*60*60*1000);
  await db.collection('sessions').insertOne({tokenHash:hash(token),userId:user.id,expiresAt});
  (await cookies()).set(cookieName,token,{httpOnly:true,secure:process.env.NODE_ENV==='production',sameSite:'strict',expires:expiresAt,path:'/'});
@@ -37,11 +40,12 @@ function validateSignup(name:string,email:string,password:string){
  if(password.length<12||password.length>128)throw new Error('Password must be between 12 and 128 characters.');
  return {e,displayName};
 }
-export async function adminSignupAvailable(){
+export async function adminSignupStatus():Promise<'available'|'not-configured'|'already-completed'>{
  const setupKey=process.env.ADMIN_SETUP_KEY;
- if(isDemo()||!setupKey||setupKey.length<32)return false;
+ if(isDemo()||!setupKey||setupKey.length<32)return 'not-configured';
  const db=await database();
- return !await db.collection('users').findOne({role:'Admin'})&&!await db.collection<{_id:string;createdAt:Date}>('adminSetup').findOne({_id:'initial-admin'});
+ if(await db.collection('users').findOne({role:'Admin'})||await db.collection<{_id:string;createdAt:Date}>('adminSetup').findOne({_id:'initial-admin'}))return 'already-completed';
+ return 'available';
 }
 export async function signupAdmin(name:string,email:string,password:string,setupKey:string){
  if(isDemo())throw new Error('Administrator setup is available after connecting the live user database.');

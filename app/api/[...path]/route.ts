@@ -1,7 +1,7 @@
-import {NextRequest,NextResponse} from 'next/server';import {randomUUID} from 'node:crypto';import {actor,adminSignupAvailable,login,logout,signup,signupAdmin} from '@/lib/auth';import {isDemo,mutate,readState} from '@/lib/store';import {can,checkPost,balances,movementInput,recordInput,modules,moduleConfig,validateRecord,State,Module,Movement,Actor,RecordData,today} from '@/lib/domain';import {stageWorkbook} from '@/lib/imports';
+import {NextRequest,NextResponse} from 'next/server';import {randomUUID} from 'node:crypto';import {actor,adminSignupStatus,LoginError,login,logout,signup,signupAdmin} from '@/lib/auth';import {isDemo,mutate,readState} from '@/lib/store';import {can,checkPost,balances,movementInput,recordInput,modules,moduleConfig,validateRecord,State,Module,Movement,Actor,RecordData,today} from '@/lib/domain';import {stageWorkbook} from '@/lib/imports';
 export const runtime='nodejs';
 const json=(x:unknown,status=200)=>NextResponse.json(x,{status,headers:{'Cache-Control':'no-store'}});
-const err=(e:unknown)=>json({error:e instanceof Error?e.message:'Request failed'},400);
+const err=(e:unknown)=>json({error:e instanceof Error?e.message:'Request failed'},e instanceof LoginError?e.status:400);
 function assert(v:unknown,message:string):asserts v {if(!v)throw new Error(message)}
 const now=()=>new Date().toISOString();
 const id=(prefix:string)=>prefix+'-'+randomUUID().slice(0,8).toUpperCase();
@@ -9,7 +9,7 @@ function log(s:State,a:Actor,action:string,entity:string,recordId:string,before?
 function sameOrigin(req:NextRequest){const origin=req.headers.get('origin');if(origin){const host=req.headers.get('host');if(new URL(origin).host!==host)throw new Error('Cross-origin request denied.');}}
 type Ctx={params:Promise<{path:string[]}>};
 export async function GET(req:NextRequest,ctx:Ctx){
- try{const [key,recordId]= (await ctx.params).path;if(key==='admin-signup')return json({available:await adminSignupAvailable()});const a=await actor();if(!a)return json({error:'Sign in required'},401);
+ try{const [key,recordId]= (await ctx.params).path;if(key==='admin-signup')return json({status:await adminSignupStatus()});const a=await actor();if(!a)return json({error:'Sign in required'},401);
  if(key==='session')return json({actor:a,demo:isDemo()});
  const s=await readState();
  if(key==='state'){
