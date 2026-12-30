@@ -19,7 +19,7 @@ export async function runInTransaction<T>(work:(db:Db,session:ClientSession)=>Pr
 const demoPath=path.join(process.cwd(),'.demo-data','state.json');
 let demoQueue:Promise<unknown>=Promise.resolve();
 async function readDemo():Promise<State>{try{return JSON.parse(await fs.readFile(demoPath,'utf8'))}catch(e){if((e as NodeJS.ErrnoException).code!=='ENOENT')throw e;return seedDemo()}}
-const keys=['movements','records','audit','imports'] as const;
+const keys=['movements','records','bookings','audit','imports'] as const;
 async function readMongo(db:Db,session?:ClientSession):Promise<State>{
  const result=emptyState();
  for(const key of keys){result[key]=await db.collection(key).find({},{projection:{_id:0},session}).toArray() as never}

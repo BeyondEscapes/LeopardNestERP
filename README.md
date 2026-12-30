@@ -34,6 +34,8 @@ Open http://localhost:3000. The demonstration uses fictional records, is enabled
 - Department balance drill-down, CSV exports, status/search filters and client pagination.
 - CRUD on suppliers, catalogue/stock-count records, purchase-order records, staff/guest meal plans, fuel logs, maintenance requests and budgets.
 - Single-item purchase order status transitions including submission/approval. Server-side manager approval and self-approval restrictions except in local demo; approval does not post cash or inventory.
+- Booking-income workspace for Admins and invited Branch Managers: reservation details, payment status, monthly booking-value summaries, guest bills, and browser print / Save as PDF. Branch Managers can create and edit bookings; only Admins can delete them. Admins create one-use Branch Manager invitation codes from Settings; codes expire after seven days.
+- Booking totals are operational bill values, not verified or posted cash receipts, and do not alter cash-ledger reports. The workbook is used as a field/template reference only; historical booking rows and expenses are not imported.
 - Password login, public self-registration with bcrypt-hashed passwords and read-only Auditor access, hashed session tokens, logout, basic email login throttling, and fixed server permissions.
 - Workbook audit and upload/staging: keep file hash, sheet/row, cell values and basic flags; duplicate file protection; view staged rows 50 at a time.
 - Basic audit log of successful record/ledger mutations. Safe CSV formula escaping.
@@ -44,11 +46,13 @@ Open http://localhost:3000. The demonstration uses fictional records, is enabled
 |---|---|
 | movements | One document per cash event, source/destination, exact integer minor units, status, reversal reference |
 | records | Discriminated operational CRUD records by module |
+| bookings | Guest reservation details and LKR bill line amounts; separate from cash movements |
 | imports | Original source cell review rows, file hash and metadata |
 | audit | Actor/action/entity/before/after/change time |
 | users | bcrypt user credentials and fixed role |
 | sessions | Hashed session tokens and expiration |
 | loginAttempts | Short-lived sign-in attempt records |
+| branchManagerInvites | Hashed, expiring, one-use invitation codes |
 | writeLocks | Serialises state mutation transactions |
 
 A transfer has two internal cash legs in the same atomic document. A receipt has an external source and internal destination; expense has internal source and external destination. Opening balances are excluded from external receipts and expenses. Posted original records remain in cash computation when reversed; a separate opposite movement cancels the impact. This is an operational cash ledger, not a complete general ledger or statutory accounting solution.

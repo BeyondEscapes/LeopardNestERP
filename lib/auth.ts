@@ -70,4 +70,29 @@ export async function signupAdmin(name:string,email:string,password:string,setup
   throw error;
  }
 }
+export async function createBranchManagerInvite(adminId:string){
+ const token=randomBytes(32).toString('hex'),createdAt=new Date(),expiresAt=new Date(createdAt.getTime()+7*24*60*60*1000);
+ const db=await database();
+ await db.collection('branchManagerInvites').insertOne({tokenHash:hash(token),createdBy:adminId,createdAt,expiresAt,usedAt:null});
+ return {token,expiresAt:expiresAt.toISOString()};
+}
+export async function signupBranchManager(name:string,email:string,password:string,inviteToken:string){
+ if(isDemo())throw new Error('Branch Manager signup is available after connecting the live user database.');
+ if(inviteToken.length<32||inviteToken.length>256)throw new Error('Enter a valid Branch Manager invitation.');
+ const {e,displayName}=validateSignup(name,email,password),db=await database(),users=db.collection('users');
+ await users.createIndex({email:1},{unique:true});
+ try{
+  await runInTransaction(async(db,session)=>{
+   const now=new Date(),invites=db.collection('branchManagerInvites');
+   const invite=await invites.findOne({tokenHash:hash(inviteToken),usedAt:null,expiresAt:{$gt:now}},{session});
+   if(!invite)throw new Error('This Branch Manager invitation is invalid, expired, or already used.');
+   const consumed=await invites.updateOne({_id:invite._id,usedAt:null,expiresAt:{$gt:now}},{$set:{usedAt:now}},{session});
+   if(consumed.modifiedCount!==1)throw new Error('This Branch Manager invitation has already been used.');
+   await users.insertOne({id:randomBytes(16).toString('hex'),email:e,name:displayName,role:'BranchManager',active:true,passwordHash:await bcrypt.hash(password,12),createdAt:now},{session});
+  });
+ }catch(error){
+  if((error as {code?:number}).code===11000)throw new Error('An account with this email already exists.');
+  throw error;
+ }
+}
 export async function logout(){const jar=await cookies(), t=jar.get(cookieName)?.value;if(t&&!isDemo())await (await database()).collection('sessions').deleteOne({tokenHash:hash(t)});jar.delete(cookieName)}
